@@ -4,6 +4,7 @@ $(CFLAGS) = -Wall -Wextra -Werror
 
 
 
+
 all: $(NAME)
 
 %.o:%.c
