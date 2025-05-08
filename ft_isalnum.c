@@ -1,4 +1,3 @@
-
 #include "libft.h"
 
 int	ft_isalnum(int c)
@@ -6,7 +5,7 @@ int	ft_isalnum(int c)
 	return (ft_isalpha(c) || ft_isdigit(c));
 }
 
-
+/*
 #include <stdio.h>
 int	main(int argc, char **argv)
 {
@@ -14,4 +13,4 @@ int	main(int argc, char **argv)
 	printf("%d", ft_isalnum(argv[1][0]));
 	return (0);
 }
-
+*/
