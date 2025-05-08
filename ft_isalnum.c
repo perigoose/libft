@@ -1,7 +1,9 @@
 
-int	ft_isdigit(int c)
+#include "libft.h"
+
+int	ft_isalnum(int c)
 {
-	return (c >= '0' && c <= '9');
+	return (ft_isalpha(c) || ft_isdigit(c));
 }
 
 
@@ -9,7 +11,7 @@ int	ft_isdigit(int c)
 int	main(int argc, char **argv)
 {
 	(void)argc;
-	printf("%d", ft_isdigit(argv[1][0]));
+	printf("%d", ft_isalnum(argv[1][0]));
 	return (0);
 }
 
