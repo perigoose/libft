@@ -6,7 +6,6 @@ int	ft_isascii(int c)
 }
 
 /*
-#include <stdio.h>
 int	main(int argc, char **argv)
 {
 	(void)argc;
