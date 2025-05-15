@@ -13,9 +13,7 @@ char	*ft_strchr(const char *s, int c)
 	return (NULL);
 }
 
-
 /*
-#include <string.h>
 int	main(int argc, char **argv)
 {
 	char	*result_orig = strchr(argv[1], argv[2][0]);
@@ -30,7 +28,6 @@ int	main(int argc, char **argv)
 */
 
 /*
-#include <string.h>
 int	main(void)
 {
 	char	str[] = "AB\xE9" "CD"; // "ABéCD"

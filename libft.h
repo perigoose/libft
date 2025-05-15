@@ -4,7 +4,8 @@
 # include <stdlib.h>
 
 // to remove before submission
-# include <stdio.h> 
+# include <stdio.h>
+# include <string.h> 
 
 // libc
 int		ft_isalnum(int c);
