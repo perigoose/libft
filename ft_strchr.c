@@ -36,7 +36,7 @@ int	main(void)
 
 	char	*result_orig = strchr(str, c);
 	char	*ft_result = ft_strchr(str, c);
-    
+
 	printf("String tested: %s\n\n", str);
 	printf("strchr for \"%c\": %s (%p)\n", c, result_orig, result_orig);
 	printf("ft_strchr for \"%c\": %s (%p)\n", c, ft_result, ft_result);

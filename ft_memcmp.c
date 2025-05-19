@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	int	ft = ft_memcmp(argv[1], argv[2], atoi(argv[3]));
 
 	(void)argc;
-	printf("memcmp: %d\nft_memcmp: %d", org, ft);			
+	printf("memcmp: %d\nft_memcmp: %d", org, ft);
 	return (0);
 }
 */
