@@ -8,14 +8,14 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 		return ;
 	if (*lst == NULL)
 	{
-		*lst  = new;
+		*lst = new;
 		return ;
 	}
 	last = ft_lstlast(*lst);
 	last->next = new;
 }
 
-
+/*
 int main(void)
 {
 	t_list *list = NULL;
@@ -29,34 +29,34 @@ int main(void)
 
 	// Adding nodes to the back
 	ft_lstadd_back(&list, node1);
-	printf("After adding first node:\n");
+	printf("\033[1;33mAfter adding first node:\033[0m\n");
 	current = list;
 	while (current)
 	{
 		printf("%s -> ", (char *)current->content);
 		current = current->next;
 	}
-	printf("NULL\n");
+	printf("%p\n\n", current);
 
 	ft_lstadd_back(&list, node2);
-	printf("After adding second node:\n");
+	printf("\033[1;33mAfter adding second node:\033[0m\n");
 	current = list;
 	while (current)
 	{
 		printf("%s -> ", (char *)current->content);
 		current = current->next;
 	}
-	printf("NULL\n");
+	printf("%p\n\n", current);
 
 	ft_lstadd_back(&list, node3);
-	printf("After adding third node:\n");
+	printf("\033[1;33mAfter adding third node:\033[0m\n");
 	current = list;
 	while (current)
 	{
 		printf("%s -> ", (char *)current->content);
 		current = current->next;
 	}
-	printf("NULL\n");
+	printf("%p\n\n", current);
 
 	// Cleanup
 	free(node1);
@@ -65,3 +65,4 @@ int main(void)
 
 	return (0);
 }
+*/

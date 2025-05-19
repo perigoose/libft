@@ -2,13 +2,14 @@
 
 t_list	*ft_lstlast(t_list *lst)
 {
-	if(!lst)
+	if (!lst)
 		return (NULL);
 	while (lst->next)
 		lst = lst->next;
 	return (lst);
 }
 
+/*
 int main(void)
 {
 	t_list *list = NULL;
@@ -21,20 +22,17 @@ int main(void)
 
 	// Adding elements
 	node1 = ft_lstnew("One");
-	ft_lstadd_front(&list, node1);
-
+	ft_lstadd_front(&list, node1);\
 	last = ft_lstlast(list);
 	printf("Last element of list with 1 node: %s\n", (char *)last->content);
 
 	node2 = ft_lstnew("Two");
 	ft_lstadd_front(&list, node2);
-
 	last = ft_lstlast(list);
 	printf("Last element of list with 2 nodes: %s\n", (char *)last->content);
 
 	node3 = ft_lstnew("Three");
 	ft_lstadd_front(&list, node3);
-
 	last = ft_lstlast(list);
 	printf("Last element of list with 3 nodes: %s\n", (char *)last->content);
 
@@ -45,3 +43,4 @@ int main(void)
 
 	return (0);
 }
+*/

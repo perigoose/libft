@@ -38,7 +38,7 @@ int	main(void)
 
 	ft_lstadd_front(&list, node2);
 
-	printf("\n\033[1;33mPutting node2 in 1st position in the list...\033[0m\n\n");
+	printf("\n\033[1;33mPutting node2 in 1st pos. in list...\033[0m\n\n");
 	printf("list->content: \"%s\"\n", (char *)list->content);
 	printf("list->next: %p\n", (void *)list->next);
 	printf("list->next->content: \"%s\"\n", (char *)list->next->content);

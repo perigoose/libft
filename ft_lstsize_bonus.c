@@ -13,6 +13,7 @@ int	ft_lstsize(t_list *lst)
 	return (cnt);
 }
 
+/*
 int main(void)
 {
 	t_list *list = NULL;
@@ -41,3 +42,4 @@ int main(void)
 
 	return (0);
 }
+*/
