@@ -19,7 +19,7 @@ all: $(NAME)
 
 # Create library
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+	ar rcs $(NAME) $^
 
 # Create library with bonus functions
 bonus: $(OBJS) $(BONUS_OBJS)
