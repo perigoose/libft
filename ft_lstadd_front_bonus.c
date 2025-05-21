@@ -8,7 +8,7 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 	*lst = new;
 }
 
-/*
+
 int	main(void)
 {
 	t_list	*list = NULL;
@@ -42,7 +42,7 @@ int	main(void)
 	printf("list->content: \"%s\"\n", (char *)list->content);
 	printf("list->next: %p\n", (void *)list->next);
 	printf("list->next->content: \"%s\"\n", (char *)list->next->content);
-	printf("list->next->next: \"%p\"\n\n", (char *)list->next->next);
+	printf("list->next->next: %p\n\n", (void *)list->next->next);
 
 	while (list)
 	{
@@ -53,4 +53,4 @@ int	main(void)
 
 	return (0);
 }
-*/
+
