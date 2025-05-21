@@ -2,13 +2,18 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
-	s += ft_strlen(s);
-	if (*s == c)
-		return ((char *) s);
-	while (*--s)
+	char	*last;
+
+	last = NULL;
+	while (*s)
+	{
 		if ((unsigned char)*s == (unsigned char)c)
-			return ((char *)s);
-	return (NULL);
+			last = (char *)s;
+		s++;
+	}
+	if (*s == c)
+		last = ((char *)s);
+	return (last);
 }
 
 /*

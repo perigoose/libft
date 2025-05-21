@@ -14,15 +14,13 @@ BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
-
-# Compile .c files into .o files (note: header is needed)
-%.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-
 # Create the library with the object files
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $^
+	ar rcs $@ $^
+
+# Compile .c files into .o files (note: header is also needed)
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 
 # Hidden file created just to keep the timestamp of last update
@@ -30,19 +28,16 @@ $(NAME): $(OBJS)
 # Not needed for the NAME rule -> we use the timestamp of libft.a
 bonus: .bonus
 
-
 .bonus: $(OBJS) $(BONUS_OBJS)
-	ar rcs  $(NAME) $^
+	ar rcs $(NAME) $^
 	touch $@
 
 
 clean:
 	rm -rf $(OBJS) $(BONUS_OBJS) .bonus
 
-
 fclean: clean
 	rm -f $(NAME)
-
 
 re: fclean all
 
