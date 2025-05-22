@@ -8,23 +8,26 @@ void	ft_lstadd_front(t_list **lst, t_list *new)
 	*lst = new;
 }
 
-
+/*
 int	main(void)
 {
-	t_list	*list = NULL;
+	t_list	*list;
 	t_list	*node1;
 	t_list	*node2;
 	char	sep[41] = "----------------------------------------";
 
+	list = NULL;
+
 	node1 = ft_lstnew("Element 1");
 
-	printf("\n\033[1;33mCreating first node...\033[0m\n\n");
+	printf("\n\033[1;33mCreating a 1st node...\033[0m\n\n");
 	printf("node1->content: \"%s\"\n", (char *)node1->content);
 	printf("node1->next: %p\n", (void *)node1->next);
 	printf("%s\n", sep);
-    ft_lstadd_front(&list, node1);
 
-	printf("\n\033[1;33mAdding first node to the list...\033[0m\n\n");
+	ft_lstadd_front(&list, node1);
+
+	printf("\n\033[1;33mAdding first node to front of the list...\033[0m\n\n");
 	printf("list->content: \"%s\"\n", (char *)list->content);
 	printf("list->next: %p\n", (void *)list->next);
 	printf("%s\n", sep);
@@ -53,4 +56,4 @@ int	main(void)
 
 	return (0);
 }
-
+*/

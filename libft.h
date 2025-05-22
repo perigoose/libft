@@ -7,10 +7,10 @@
 # include <unistd.h>
 
 // Libs for testing
-# include <fcntl.h>
-# include <stdio.h>
-# include <string.h>
-# include <bsd/string.h>
+//# include <fcntl.h>
+//# include <stdio.h>
+//# include <string.h>
+//# include <bsd/string.h>
 
 // Types
 typedef struct s_list
