@@ -1,8 +1,8 @@
+NAME = libft.a
+
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-
-NAME = libft.a
-HEADER = libft.h
+AR = ar rcs
 
 SRCS =	ft_atoi.c \
 		ft_bzero.c \
@@ -50,14 +50,14 @@ SRCS =	ft_atoi.c \
 
 OBJS = $(SRCS:.c=.o)
 
+HEADER = libft.h
+
 
 all: $(NAME)
 
-# Create the library with the object files
 $(NAME): $(OBJS)
-	ar rcs $@ $^
+	$(AR) $@ $^
 
-# Compile .c files into .o files (note: header is also needed, in case it changes)
 %.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
