@@ -2,6 +2,7 @@ NAME = libft.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
+DBG_CFLAGS = $(CFLAGS) -g
 AR = ar rcs
 
 SRCS =	ft_atoi.c \
@@ -61,6 +62,9 @@ $(NAME): $(OBJS)
 %.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+debug:
+	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
+
 clean:
 	rm -rf $(OBJS)
 
@@ -70,4 +74,4 @@ fclean: clean
 re: fclean all
 
 
-.PHONY: all clean fclean re
+.PHONY: all debug clean fclean re
