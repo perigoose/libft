@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 	int	ft = ft_strncmp(argv[1], argv[2], atoi(argv[3]));
 
 	(void)argc;
-	printf("strncmp: %d\nft_strncmp: %d\n", org, ft);			
+	printf("strncmp: %d\nft_strncmp: %d\n", org, ft);
 	return (0);
 }
 */
