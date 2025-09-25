@@ -1,4 +1,4 @@
-#include "include/libft_original.h"
+#include "../../include/libft_original.h"
 
 size_t	ft_strlen(const char *s)
 {

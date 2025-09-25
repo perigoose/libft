@@ -1,4 +1,4 @@
-#include "include/libft_original.h"
+#include "../../include/libft_original.h"
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {

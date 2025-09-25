@@ -1,4 +1,4 @@
-#include "include/libft_original.h"
+#include "../../include/libft_original.h"
 
 t_list	*ft_lstnew(void *content)
 {

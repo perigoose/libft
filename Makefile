@@ -8,6 +8,8 @@ CFLAGS := -Wall -Wextra -Werror
 DBG_CFLAGS := $(CFLAGS) -g
 AR := ar rcs
 
+HEADER := libft.h
+
 DIRS :=	ascii \
 		conversion \
 		ft_printf \
@@ -15,8 +17,6 @@ DIRS :=	ascii \
 		linked_list \
 		memory \
 		string
-
-OBJ_DIR := obj
 
 ASCII_FILES =	ft_isalnum.c \
 				ft_isalpha.c \
@@ -88,7 +88,7 @@ SRCS :=	$(addprefix src/ascii/, $(ASCII_FILES)) \
 
 OBJS := $(SRCS:src/%.c=obj/%.o)
 
-OBJDIRS := $(addprefix obj/,$(DIRS))
+OBJ_DIRS := $(addprefix obj/, $(DIRS))
 
 
 all: $(NAME)
@@ -96,14 +96,17 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $@ $^
 
-%.o: %.c $(HEADER) |
+$(OBJ_DIRS):
+	mkdir -p $@
+
+obj/%.o: src/%.c $(HEADER) | $(OBJ_DIRS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 debug:
 	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
 
 clean:
-	rm -rf $(OBJS)
+	rm -rf obj
 
 fclean: clean
 	rm -f $(NAME)
