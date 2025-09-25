@@ -1,7 +1,8 @@
 # touching intermediate headers ?
 # Include that was in flags ?
 
-NAME := libft.a
+LIB_DIR := lib
+NAME := $(LIB_DIR)/libft.a
 
 CC := cc
 CFLAGS := -Wall -Wextra -Werror
@@ -93,10 +94,16 @@ OBJ_DIRS := $(addprefix obj/, $(DIRS))
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(LIB_DIR):
+	@echo -e '\033[32mCreate directory for library:\033[0m'
+	mkdir -p $@
+
+$(NAME): $(OBJS) | $(LIB_DIR)
+	@echo -e '\033[32mCreate library archive from objects:\033[0m'
 	$(AR) $@ $^
 
 $(OBJ_DIRS):
+	@echo -e '\033[32mCreate directory $@ :\033[0m'
 	mkdir -p $@
 
 obj/%.o: src/%.c $(HEADER) | $(OBJ_DIRS)
@@ -106,9 +113,12 @@ debug:
 	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
 
 clean:
+	@echo -e '\033[31mclean\033[0m'
 	rm -rf obj
+	rm -rf lib
 
 fclean: clean
+	@echo -e '\033[31mfclean\033[0m'
 	rm -f $(NAME)
 
 re: fclean all
