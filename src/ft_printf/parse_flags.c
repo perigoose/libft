@@ -1,4 +1,4 @@
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 
 static void	init_flags(t_flags *flags)
 {

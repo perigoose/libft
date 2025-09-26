@@ -1,4 +1,4 @@
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 
 static int	print_with_padding(const t_flags *flags, char *s_ptr, int is_nil)
 {

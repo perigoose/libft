@@ -1,4 +1,4 @@
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 
 static char	*convert_int_to_string(int n, const t_flags *flags, char *sign)
 {

@@ -1,4 +1,4 @@
-#include "ft_printf.h"
+#include "ft_printf_internal.h"
 
 int	ft_printf(const char *format, ...)
 {
