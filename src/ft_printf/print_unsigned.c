@@ -1,4 +1,4 @@
-#include "../../include/ft_printf.h"
+#include "ft_printf.h"
 
 static char	*convert_unsigned_to_string(unsigned int n, const t_flags *flags)
 {

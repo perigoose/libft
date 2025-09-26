@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 char	*ft_strtrim(char const *s1, char const *set)
 {

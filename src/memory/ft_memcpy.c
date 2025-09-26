@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {

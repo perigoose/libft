@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {

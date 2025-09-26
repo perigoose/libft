@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))
 {

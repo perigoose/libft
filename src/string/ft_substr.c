@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {

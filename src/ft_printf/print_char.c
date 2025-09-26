@@ -1,4 +1,4 @@
-#include "../../include/ft_printf.h"
+#include "ft_printf.h"
 
 // flags: -wp
 int	print_char(const t_flags *flags, va_list ap)

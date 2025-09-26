@@ -1,4 +1,4 @@
-#include "../../include/ft_printf.h"
+#include "ft_printf.h"
 
 int	process_format(const char **format, va_list ap)
 {

@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	ft_bzero(void *s, size_t n)
 {

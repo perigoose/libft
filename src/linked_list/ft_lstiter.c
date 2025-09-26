@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {

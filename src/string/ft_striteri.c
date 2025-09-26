@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 {

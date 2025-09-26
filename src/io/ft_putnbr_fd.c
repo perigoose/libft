@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	ft_putnbr_fd(int n, int fd)
 {

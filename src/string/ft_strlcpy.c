@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {

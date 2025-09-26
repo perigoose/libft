@@ -1,4 +1,4 @@
-#include "../../include/libft_original.h"
+#include "libft_original.h"
 
 void	*ft_memset(void *s, int c, size_t n)
 {

@@ -1,4 +1,4 @@
-#include "../../include/ft_printf.h"
+#include "ft_printf.h"
 
 int	print_repeated_char(char c, int len)
 {

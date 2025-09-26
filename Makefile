@@ -1,15 +1,14 @@
-# touching intermediate headers ?
-# Include that was in flags ?
-
 LIB_DIR := lib
 NAME := $(LIB_DIR)/libft.a
 
 CC := cc
-CFLAGS := -Wall -Wextra -Werror
+CFLAGS := -Wall -Wextra -Werror -I include
 DBG_CFLAGS := $(CFLAGS) -g
 AR := ar rcs
 
-HEADER := libft.h
+HEADERS :=	libft.h \
+			include/ft_printf.h \
+			include/libft_original.h
 
 DIRS :=	ascii \
 		conversion \
@@ -19,7 +18,7 @@ DIRS :=	ascii \
 		memory \
 		string
 
-ASCII_FILES =	ft_isalnum.c \
+ASCII_FILES :=	ft_isalnum.c \
 				ft_isalpha.c \
 				ft_isascii.c \
 				ft_isdigit.c \
@@ -27,10 +26,10 @@ ASCII_FILES =	ft_isalnum.c \
 				ft_tolower.c \
 				ft_toupper.c
 
-CONVERSION_FILES =	ft_atoi.c \
+CONVERSION_FILES :=	ft_atoi.c \
 					ft_itoa.c
 
-FT_PRINTF_FILES =	ft_printf.c \
+FT_PRINTF_FILES :=	ft_printf.c \
 					parse_flags.c \
 					print_char.c \
 					print_hex.c \
@@ -41,12 +40,12 @@ FT_PRINTF_FILES =	ft_printf.c \
 					process_format.c \
 					utils.c
 
-IO_FILES =	ft_putchar_fd.c \
+IO_FILES :=	ft_putchar_fd.c \
 			ft_putendl_fd.c \
 			ft_putnbr_fd.c \
 			ft_putstr_fd.c
 
-LINKED_LIST_FILES =	ft_lstadd_back.c \
+LINKED_LIST_FILES :=	ft_lstadd_back.c \
 					ft_lstadd_front.c \
 					ft_lstclear.c \
 					ft_lstdelone.c \
@@ -56,7 +55,7 @@ LINKED_LIST_FILES =	ft_lstadd_back.c \
 					ft_lstnew.c \
 					ft_lstsize.c
 
-MEMORY_FILES =	ft_bzero.c \
+MEMORY_FILES :=	ft_bzero.c \
 				ft_calloc.c \
 				ft_memchr.c \
 				ft_memcmp.c \
@@ -64,7 +63,7 @@ MEMORY_FILES =	ft_bzero.c \
 				ft_memmove.c \
 				ft_memset.c
 
-STRING_FILES =	ft_split.c \
+STRING_FILES :=	ft_split.c \
 				ft_strchr.c \
 				ft_strdup.c \
 				ft_striteri.c \
@@ -106,7 +105,7 @@ $(OBJ_DIRS):
 	@echo -e '\033[32mCreate directory $@ :\033[0m'
 	mkdir -p $@
 
-obj/%.o: src/%.c $(HEADER) | $(OBJ_DIRS)
+obj/%.o: src/%.c $(HEADERS) | $(OBJ_DIRS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 debug:
@@ -114,12 +113,11 @@ debug:
 
 clean:
 	@echo -e '\033[31mclean\033[0m'
-	rm -rf obj
-	rm -rf lib
+	$(RM) -r ./obj
 
 fclean: clean
 	@echo -e '\033[31mfclean\033[0m'
-	rm -f $(NAME)
+	$(RM) -r ./lib
 
 re: fclean all
 
