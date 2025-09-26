@@ -1,4 +1,4 @@
-#include "libft_original.h"
+#include "libft.h"
 
 int	ft_toupper(int c)
 {

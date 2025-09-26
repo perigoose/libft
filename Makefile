@@ -2,7 +2,7 @@ LIB_DIR := lib
 NAME := $(LIB_DIR)/libft.a
 
 CC := cc
-CFLAGS := -Wall -Wextra -Werror -I src/include
+CFLAGS := -Wall -Wextra -Werror -I include -I src
 DBG_CFLAGS := $(CFLAGS) -g
 AR := ar
 ARFLAGS := rcs

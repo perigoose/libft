@@ -1,10 +1,8 @@
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-# include "libft_original.h"
+# include "libft.h"
 # include <stdarg.h>
-# include <stdlib.h>
-# include <unistd.h>
 
 typedef struct s_flags
 {

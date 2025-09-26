@@ -1,4 +1,4 @@
-#include "libft_original.h"
+#include "libft.h"
 
 char	*ft_strrchr(const char *s, int c)
 {

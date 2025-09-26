@@ -1,4 +1,4 @@
-#include "libft_original.h"
+#include "libft.h"
 
 void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
