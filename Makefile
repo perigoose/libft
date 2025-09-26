@@ -4,11 +4,8 @@ NAME := $(LIB_DIR)/libft.a
 CC := cc
 CFLAGS := -Wall -Wextra -Werror -I include
 DBG_CFLAGS := $(CFLAGS) -g
-AR := ar rcs
-
-HEADERS :=	libft.h \
-			include/ft_printf.h \
-			include/libft_original.h
+AR := ar
+ARFLAGS := rcs
 
 DIRS :=	ascii \
 		conversion \
@@ -90,34 +87,38 @@ OBJS := $(SRCS:src/%.c=obj/%.o)
 
 OBJ_DIRS := $(addprefix obj/, $(DIRS))
 
+DEPS := $(OBJS:%.o=%.d)
+
 
 all: $(NAME)
 
 $(LIB_DIR):
-	@echo -e '\033[32mCreate directory for library:\033[0m'
+	@printf '\033[32mCreate directory %s for library:\033[0m\n' $@
 	mkdir -p $@
 
 $(NAME): $(OBJS) | $(LIB_DIR)
-	@echo -e '\033[32mCreate library archive from objects:\033[0m'
-	$(AR) $@ $^
+	@printf '\033[32mCreate library archive %s from objects:\033[0m\n' $@
+	$(AR) $(ARFLAGS) $@ $^
 
 $(OBJ_DIRS):
-	@echo -e '\033[32mCreate directory $@ :\033[0m'
+	@printf '\033[32mCreate directory %s:\033[0m\n' $@
 	mkdir -p $@
 
-obj/%.o: src/%.c $(HEADERS) | $(OBJ_DIRS)
-	$(CC) $(CFLAGS) -c $< -o $@
+obj/%.o: src/%.c | $(OBJ_DIRS)
+	$(CC) $(CFLAGS) -MMD -c $< -o $@
+
+-include $(DEPS)
 
 debug:
 	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
 
 clean:
-	@echo -e '\033[31mclean\033[0m'
-	$(RM) -r ./obj
+	@printf '\033[31mclean\033[0m\n'
+	$(RM) -r obj
 
 fclean: clean
-	@echo -e '\033[31mfclean\033[0m'
-	$(RM) -r ./lib
+	@printf '\033[31mfclean\033[0m\n'
+	$(RM) -r lib
 
 re: fclean all
 
