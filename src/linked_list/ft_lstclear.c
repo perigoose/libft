@@ -7,17 +7,14 @@ Finally, sets the pointer to the list to NULL.
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))
 {
-	t_list	*current;
 	t_list	*next;
 
 	if (!lst || !del)
 		return ;
-	current = *lst;
-	while (current)
+	while (*lst)
 	{
-		next = current->next;
-		ft_lstdelone(current, del);
-		current = next;
+		next = (*lst)->next;
+		ft_lstdelone(*lst, del);
+		*lst = next;
 	}
-	*lst = NULL;
 }
