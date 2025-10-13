@@ -1,5 +1,9 @@
 #include "libft.h"
 
+/*
+Returns the number of nodes in the list.
+*/
+
 int	ft_lstsize(t_list *lst)
 {
 	int	cnt;
