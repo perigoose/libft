@@ -2,7 +2,7 @@
 
 /*
 Deletes and frees the given node and all its successors (using `del` and free).
-Finally, sets the pointer to the list to NULL.
+Finally, sets the pointer to the given node to NULL.
 */
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))

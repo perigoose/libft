@@ -1,5 +1,11 @@
 #include "libft.h"
 
+/*
+Iterates through the list, applies the function `f` to each node's content,
+and creates a new list resulting of the successive applications of `f`.
+The `del` function is used to delete the content of a node if needed.
+*/
+
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
 	t_list	*new_list;
