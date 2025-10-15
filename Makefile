@@ -110,14 +110,15 @@ obj/%.o: src/%.c | $(OBJ_DIRS)
 -include $(DEPS)
 
 debug:
+	@printf '\033[33m[DEBUG MODE]\033[0m\n'
 	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
 
 clean:
-	@printf '\033[31mclean\033[0m\n'
+	@printf '\033[31mclean:\033[0m\n'
 	$(RM) -r obj
 
 fclean: clean
-	@printf '\033[31mfclean\033[0m\n'
+	@printf '\033[31mfclean:\033[0m\n'
 	$(RM) -r lib
 
 re: fclean all
