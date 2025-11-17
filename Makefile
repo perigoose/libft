@@ -1,8 +1,7 @@
-LIB_DIR := lib
-NAME := $(LIB_DIR)/libft.a
+NAME := libft.a
 
 CC := cc
-CFLAGS := -Wall -Wextra -Werror -I include -I src
+CFLAGS := -Wall -Wextra -Werror -Iinclude -Isrc
 DBG_CFLAGS := $(CFLAGS) -g
 AR := ar
 ARFLAGS := rcs
@@ -92,11 +91,7 @@ DEPS := $(OBJS:%.o=%.d)
 
 all: $(NAME)
 
-$(LIB_DIR):
-	@printf '\033[32mCreate directory %s for library:\033[0m\n' $@
-	mkdir -p $@
-
-$(NAME): $(OBJS) | $(LIB_DIR)
+$(NAME): $(OBJS)
 	@printf '\033[32mCreate library archive %s from objects:\033[0m\n' $@
 	$(AR) $(ARFLAGS) $@ $^
 
@@ -105,7 +100,7 @@ $(OBJ_DIRS):
 	mkdir -p $@
 
 obj/%.o: src/%.c | $(OBJ_DIRS)
-	$(CC) $(CFLAGS) -MMD -c $< -o $@
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 -include $(DEPS)
 
@@ -119,7 +114,7 @@ clean:
 
 fclean: clean
 	@printf '\033[31mfclean:\033[0m\n'
-	$(RM) -r lib
+	$(RM) -r libft.a
 
 re: fclean all
 
