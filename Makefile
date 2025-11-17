@@ -114,7 +114,7 @@ clean:
 
 fclean: clean
 	@printf '\033[31mfclean:\033[0m\n'
-	$(RM) -r libft.a
+	$(RM) -r $(NAME)
 
 re: fclean all
 
