@@ -9,12 +9,6 @@ endif
 AR := ar
 ARFLAGS := rcs
 
-RED_COLOR := \033[31m
-GREEN_COLOR := \033[32m
-YELLOW_COLOR := \033[33m
-BLUE_COLOR := \033[36m
-RESET_COLOR := \033[0m
-
 DIRS :=	ascii \
 		conversion \
 		ft_printf \
@@ -101,26 +95,21 @@ DEPS := $(OBJS:%.o=%.d)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@echo -e '$(GREEN_COLOR)Create library archive $@ from objects:$(RESET_COLOR)'
 	$(AR) $(ARFLAGS) $@ $^
 
 $(OBJ_DIRS):
-	@echo -e '$(GREEN_COLOR)Create $@ directory:$(RESET_COLOR)'
 	mkdir -p $@
 
 obj/%.o: src/%.c | $(OBJ_DIRS)
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
 debug:
-	@echo -e '$(BLUE_COLOR)[DEBUG MODE]$(RESET_COLOR)'
 	$(MAKE) DEBUG=1
 
 clean:
-	@echo -e '$(RED_COLOR)clean:$(RESET_COLOR)'
 	$(RM) -r obj
 
 fclean: clean
-	@echo -e '$(RED_COLOR)fclean:$(RESET_COLOR)'
 	$(RM) -r $(NAME)
 
 re: fclean all
@@ -131,3 +120,5 @@ redebug: fclean debug
 -include $(DEPS)
 
 .PHONY: all debug clean fclean re redebug
+
+.SILENT:
