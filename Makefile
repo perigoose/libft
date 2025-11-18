@@ -120,5 +120,3 @@ redebug: fclean debug
 -include $(DEPS)
 
 .PHONY: all debug clean fclean re redebug
-
-.SILENT:
