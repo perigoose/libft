@@ -2,9 +2,18 @@ NAME := libft.a
 
 CC := cc
 CFLAGS := -Wall -Wextra -Werror -Iinclude -Isrc
-DBG_CFLAGS := $(CFLAGS) -g
+ifdef DEBUG
+	CFLAGS += -g
+endif
+
 AR := ar
 ARFLAGS := rcs
+
+RED_COLOR := \033[31m
+GREEN_COLOR := \033[32m
+YELLOW_COLOR := \033[33m
+BLUE_COLOR := \033[36m
+RESET_COLOR := \033[0m
 
 DIRS :=	ascii \
 		conversion \
@@ -92,31 +101,33 @@ DEPS := $(OBJS:%.o=%.d)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@printf '\033[32mCreate library archive %s from objects:\033[0m\n' $@
+	@echo -e '$(GREEN_COLOR)Create library archive $@ from objects:$(RESET_COLOR)'
 	$(AR) $(ARFLAGS) $@ $^
 
 $(OBJ_DIRS):
-	@printf '\033[32mCreate directory %s:\033[0m\n' $@
+	@echo -e '$(GREEN_COLOR)Create $@ directory:$(RESET_COLOR)'
 	mkdir -p $@
 
 obj/%.o: src/%.c | $(OBJ_DIRS)
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
--include $(DEPS)
-
 debug:
-	@printf '\033[33m[DEBUG MODE]\033[0m\n'
-	$(MAKE) CFLAGS="$(DBG_CFLAGS)" all
+	@echo -e '$(BLUE_COLOR)[DEBUG MODE]$(RESET_COLOR)'
+	$(MAKE) DEBUG=1
 
 clean:
-	@printf '\033[31mclean:\033[0m\n'
+	@echo -e '$(RED_COLOR)clean:$(RESET_COLOR)'
 	$(RM) -r obj
 
 fclean: clean
-	@printf '\033[31mfclean:\033[0m\n'
+	@echo -e '$(RED_COLOR)fclean:$(RESET_COLOR)'
 	$(RM) -r $(NAME)
 
 re: fclean all
 
+redebug: fclean debug
 
-.PHONY: all debug clean fclean re
+
+-include $(DEPS)
+
+.PHONY: all debug clean fclean re redebug
