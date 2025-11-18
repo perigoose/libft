@@ -1,7 +1,9 @@
 NAME := libft.a
 
 CC := cc
-CFLAGS := -Wall -Wextra -Werror -Iinclude -Isrc
+CFLAGS := -Wall -Wextra -Werror
+INCLUDES := -Iinclude -Isrc
+
 ifdef DEBUG
 	CFLAGS += -g
 endif
@@ -101,7 +103,7 @@ $(OBJ_DIRS):
 	mkdir -p $@
 
 obj/%.o: src/%.c | $(OBJ_DIRS)
-	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
 debug:
 	$(MAKE) DEBUG=1
