@@ -4,8 +4,19 @@ CC := cc
 CFLAGS := -Wall -Wextra -Werror
 INCLUDES := -Iinclude -Isrc
 
+# To inspect the code and thoroughly step through it.
 ifdef DEBUG
-	CFLAGS += -g
+	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
+endif
+
+# Behavior closer to normal execution.
+ifdef DEBUG_OPTIMIZED
+	CFLAGS += -O2 -g
+endif
+
+# To look for issues. Least faithful to normal execution.
+ifdef SAN
+	CFLAGS += -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer
 endif
 
 AR := ar
@@ -108,6 +119,12 @@ obj/%.o: src/%.c | $(OBJ_DIRS)
 debug:
 	$(MAKE) DEBUG=1
 
+debug_opt:
+	$(MAKE) DEBUG_OPTIMIZED=1
+
+san:
+	$(MAKE) SAN=1
+
 clean:
 	$(RM) -r obj
 
@@ -118,7 +135,11 @@ re: fclean all
 
 redebug: fclean debug
 
+redebug_opt: fclean debug_opt
+
+resan: fclean san
+
 
 -include $(DEPS)
 
-.PHONY: all debug clean fclean re redebug
+.PHONY:	all debug debug_opt san clean fclean re redebug redebug_opt resan
