@@ -8,16 +8,16 @@ ifdef OPTIMIZED
 	CFLAGS += -O3
 endif
 
-ifdef DEBUG
-	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
-endif
-
 ifdef DEBUG_OPTIMIZED
 	CFLAGS += -O2 -g
 endif
 
+ifdef DEBUG
+	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
+endif
+
 ifdef SAN
-	CFLAGS += -O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer
+	CFLAGS += -O0 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
 endif
 
 AR := ar
@@ -120,11 +120,11 @@ obj/%.o: src/%.c | $(OBJ_DIRS)
 opti:
 	$(MAKE) OPTIMIZED=1
 
-debug:
-	$(MAKE) DEBUG=1
-
 debug_opti:
 	$(MAKE) DEBUG_OPTIMIZED=1
+
+debug:
+	$(MAKE) DEBUG=1
 
 san:
 	$(MAKE) SAN=1
@@ -139,13 +139,13 @@ re: fclean all
 
 reopti: fclean opti
 
-redebug: fclean debug
-
 redebug_opti: fclean debug_opti
+
+redebug: fclean debug
 
 resan: fclean san
 
 
 -include $(DEPS)
 
-.PHONY:	all opti debug debug_opti san clean fclean re reopti redebug redebug_opti resan
+.PHONY:	all opti debug_opti debug san clean fclean re reopti redebug_opti redebug resan
