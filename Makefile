@@ -26,6 +26,7 @@ ARFLAGS := rcs
 DIRS :=	ascii \
 		conversion \
 		ft_printf \
+		get_next_line \
 		io \
 		linked_list \
 		memory \
@@ -52,6 +53,8 @@ FT_PRINTF_FILES :=	ft_printf.c \
 					print_unsigned.c \
 					process_format.c \
 					utils.c
+
+GNL_FILES :=	get_next_line.c
 
 IO_FILES :=	ft_putchar_fd.c \
 			ft_putendl_fd.c \
@@ -94,6 +97,7 @@ STRING_FILES :=	ft_split.c \
 SRCS :=	$(addprefix src/ascii/, $(ASCII_FILES)) \
 		$(addprefix src/conversion/, $(CONVERSION_FILES)) \
 		$(addprefix src/ft_printf/, $(FT_PRINTF_FILES)) \
+		$(addprefix src/get_next_line/, $(GNL_FILES)) \
 		$(addprefix src/io/, $(IO_FILES)) \
 		$(addprefix src/memory/, $(MEMORY_FILES)) \
 		$(addprefix src/string/, $(STRING_FILES)) \

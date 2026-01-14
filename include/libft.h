@@ -5,6 +5,11 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+// Buffer size for get_next_line
+# ifndef GNL_BUF_SIZE
+#  define GNL_BUF_SIZE 15
+# endif
+
 // Linked List Type
 typedef struct s_list
 {
@@ -33,6 +38,9 @@ void	ft_putstr_fd(const char *s, int fd);
 
 // ft_printf
 int		ft_printf(const char *format, ...);
+
+// get_next_line
+char	*get_next_line(int fd);
 
 // linked_list
 void	ft_lstadd_back(t_list **lst, t_list *new);
