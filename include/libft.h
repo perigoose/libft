@@ -7,7 +7,7 @@
 
 // Buffer size for get_next_line
 # ifndef GNL_BUF_SIZE
-#  define GNL_BUF_SIZE 15
+#  define GNL_BUF_SIZE 42
 # endif
 
 // Linked List Type

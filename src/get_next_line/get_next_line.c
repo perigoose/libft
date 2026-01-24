@@ -106,34 +106,3 @@ char	*get_next_line(int fd)
 	}
 	return (line);
 }
-
-/*
-#include <stdio.h>
-#include <fcntl.h>
-
-int	main(void)
-{
-	char	*result1;
-	char	*result2;
-	int		fd1;
-	int		fd2;
-
-	fd1 = open("test1", O_RDONLY);
-	fd2 = open("test2", O_RDONLY);
-
-	result1 = get_next_line(fd1);
-	result2 = get_next_line(fd2);
-	while (result1 || result2)
-	{
-		printf("-> %s", result1);
-		printf("-> %s", result2);
-		free(result1);
-		free(result2);
-		result1 = get_next_line(fd1);
-		result2 = get_next_line(fd2);
-	}
-	close(fd1);
-	close(fd2);
-	return (0);
-}
-*/
