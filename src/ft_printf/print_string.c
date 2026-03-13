@@ -12,7 +12,7 @@ static char	*handle_null_string(char *s, int *is_null)
 }
 
 // flags: -.wp
-int	print_string(const t_flags *flags, va_list ap)
+int	print_string(const t_flags *flags, va_list *ap)
 {
 	char	*s;
 	int		print_len;
@@ -20,7 +20,7 @@ int	print_string(const t_flags *flags, va_list ap)
 	int		is_null;
 	int		count;
 
-	s = va_arg(ap, char *);
+	s = va_arg(*ap, char *);
 	s = handle_null_string(s, &is_null);
 	print_len = ft_strlen(s);
 	if (flags->dot && flags->precision < print_len)

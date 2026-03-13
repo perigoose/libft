@@ -77,7 +77,7 @@ static int	right_nopre(const t_flags *flags, char *s_n, int n_len, int has_pfx)
 }
 
 // flags: -0#.wp (unsigned + hash)
-int	print_hex(const t_flags *flags, va_list ap)
+int	print_hex(const t_flags *flags, va_list *ap)
 {
 	unsigned int	n;
 	char			*s_n;
@@ -85,7 +85,7 @@ int	print_hex(const t_flags *flags, va_list ap)
 	int				has_pfx;
 	int				count;
 
-	n = va_arg(ap, unsigned int);
+	n = va_arg(*ap, unsigned int);
 	s_n = convert_unsigned_to_hex(n, flags);
 	if (!s_n)
 		return (-1);

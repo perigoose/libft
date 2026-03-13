@@ -1,6 +1,6 @@
 #include "ft_printf_internal.h"
 
-int	process_format(const char **format, va_list ap)
+int	process_format(const char **format, va_list *ap)
 {
 	t_flags	flags;
 

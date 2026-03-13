@@ -66,14 +66,14 @@ static int	right_nopre(const t_flags *flags, char *s_n, int n_len)
 }
 
 // flags: -0.wp (int without + and space)
-int	print_unsigned(const t_flags *flags, va_list ap)
+int	print_unsigned(const t_flags *flags, va_list *ap)
 {
 	unsigned int	n;
 	char			*s_n;
 	int				n_len;
 	int				count;
 
-	n = va_arg(ap, unsigned int);
+	n = va_arg(*ap, unsigned int);
 	s_n = convert_unsigned_to_string(n, flags);
 	if (!s_n)
 		return (-1);

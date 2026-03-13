@@ -92,7 +92,7 @@ static int	right_nopre(const t_flags *flags, char *s_n, int n_len, char sign)
 }
 
 // flags: -0+ .wp
-int	print_int(const t_flags *flags, va_list ap)
+int	print_int(const t_flags *flags, va_list *ap)
 {
 	int		n;
 	char	*s_n;
@@ -101,7 +101,7 @@ int	print_int(const t_flags *flags, va_list ap)
 	int		count;
 
 	sign = 0;
-	n = va_arg(ap, int);
+	n = va_arg(*ap, int);
 	s_n = convert_int_to_string(n, flags, &sign);
 	if (!s_n)
 		return (-1);

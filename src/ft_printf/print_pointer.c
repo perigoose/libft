@@ -24,13 +24,13 @@ static int	print_with_padding(const t_flags *flags, char *s_ptr, int is_nil)
 }
 
 // flags: -w (like char)
-int	print_pointer(const t_flags *flags, va_list ap)
+int	print_pointer(const t_flags *flags, va_list *ap)
 {
 	void	*ptr;
 	char	*s_ptr;
 	int		count;
 
-	ptr = va_arg(ap, void *);
+	ptr = va_arg(*ap, void *);
 	if (!ptr)
 		return (print_with_padding(flags, "(nil)", 1));
 	s_ptr = ft_utoa_base((unsigned long)ptr, 16, 0);

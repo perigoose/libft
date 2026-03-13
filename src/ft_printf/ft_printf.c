@@ -14,7 +14,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (*format == '%')
 		{
-			tmp = process_format(&format, ap);
+			tmp = process_format(&format, &ap);
 			if (tmp == -1)
 				return (-1);
 			count += tmp;
