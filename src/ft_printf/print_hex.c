@@ -23,11 +23,11 @@ static int	left(const t_flags *flags, char *s_n, int n_len, int has_pfx)
 		pre_len = flags->precision - n_len;
 	pad_len = flags->width - n_len - pre_len - 2 * has_pfx;
 	if (has_pfx)
-		count += print_hex_pfx(flags->spec == 'X');
-	count += print_repeated_char('0', pre_len);
-	count += write(1, s_n, n_len);
+		count += print_hex_pfx(flags->fd, flags->spec == 'X');
+	count += print_repeated_char(flags->fd, '0', pre_len);
+	count += write(flags->fd, s_n, n_len);
 	if (pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	return (count);
 }
 
@@ -43,11 +43,11 @@ static int	right_pre(const t_flags *flags, char *s_n, int n_len, int has_pfx)
 		pre_len = flags->precision - n_len;
 	pad_len = flags->width - n_len - pre_len - 2 * has_pfx;
 	if (pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	if (has_pfx)
-		count += print_hex_pfx(flags->spec == 'X');
-	count += print_repeated_char('0', pre_len);
-	count += write(1, s_n, n_len);
+		count += print_hex_pfx(flags->fd, flags->spec == 'X');
+	count += print_repeated_char(flags->fd, '0', pre_len);
+	count += write(flags->fd, s_n, n_len);
 	return (count);
 }
 
@@ -61,18 +61,18 @@ static int	right_nopre(const t_flags *flags, char *s_n, int n_len, int has_pfx)
 	if (flags->zero)
 	{
 		if (has_pfx)
-			count += print_hex_pfx(flags->spec == 'X');
+			count += print_hex_pfx(flags->fd, flags->spec == 'X');
 		if (pad_len > 0)
-			count += print_repeated_char('0', pad_len);
+			count += print_repeated_char(flags->fd, '0', pad_len);
 	}
 	else
 	{
 		if (pad_len > 0)
-			count += print_repeated_char(' ', pad_len);
+			count += print_repeated_char(flags->fd, ' ', pad_len);
 		if (has_pfx)
-			count += print_hex_pfx(flags->spec == 'X');
+			count += print_hex_pfx(flags->fd, flags->spec == 'X');
 	}
-	count += write(1, s_n, n_len);
+	count += write(flags->fd, s_n, n_len);
 	return (count);
 }
 

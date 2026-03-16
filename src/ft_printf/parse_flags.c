@@ -1,7 +1,8 @@
 #include "ft_printf_internal.h"
 
-static void	init_flags(t_flags *flags)
+static void	init_flags(t_flags *flags, int fd)
 {
+	flags->fd = fd;
 	flags->minus = 0;
 	flags->zero = 0;
 	flags->plus = 0;
@@ -61,9 +62,9 @@ static void	parse_precision(t_flags *flags, const char **format)
 	}
 }
 
-void	parse_flags(t_flags *flags, const char **format)
+void	parse_flags(t_flags *flags, const char **format, int fd)
 {
-	init_flags(flags);
+	init_flags(flags, fd);
 	(*format)++;
 	parse_symbols(flags, format);
 	parse_width(flags, format);

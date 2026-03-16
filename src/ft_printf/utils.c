@@ -1,24 +1,24 @@
 #include "ft_printf_internal.h"
 
-int	print_repeated_char(char c, int len)
+int	print_repeated_char(int fd, char c, int len)
 {
 	int	count;
 
 	count = 0;
 	while (len--)
-		count += write(1, &c, 1);
+		count += write(fd, &c, 1);
 	return (count);
 }
 
-int	print_hex_pfx(int uppercase)
+int	print_hex_pfx(int fd, int uppercase)
 {
 	int	count;
 
 	count = 0;
 	if (uppercase)
-		count += write(1, "0X", 2);
+		count += write(fd, "0X", 2);
 	else
-		count += write(1, "0x", 2);
+		count += write(fd, "0x", 2);
 	return (count);
 }
 

@@ -1,10 +1,10 @@
 #include "ft_printf_internal.h"
 
-int	process_format(const char **format, va_list *ap)
+int	process_format(int fd, const char **format, va_list *ap)
 {
 	t_flags	flags;
 
-	parse_flags(&flags, format);
+	parse_flags(&flags, format, fd);
 	if (flags.spec == 'c')
 		return (print_char(&flags, ap));
 	if (flags.spec == 's')
@@ -18,6 +18,6 @@ int	process_format(const char **format, va_list *ap)
 	if (flags.spec == 'p')
 		return (print_pointer(&flags, ap));
 	if (flags.spec == '%')
-		return (write(1, "%", 1));
+		return (write(fd, "%", 1));
 	return (-1);
 }

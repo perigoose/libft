@@ -14,12 +14,12 @@ static int	print_with_padding(const t_flags *flags, char *s_ptr, int is_nil)
 		pad_len = flags->width - ptr_len;
 	count = 0;
 	if (!flags->minus)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	if (!is_nil)
-		count += print_hex_pfx(0);
-	count += write(1, s_ptr, ptr_len);
+		count += print_hex_pfx(flags->fd, 0);
+	count += write(flags->fd, s_ptr, ptr_len);
 	if (flags->minus)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	return (count);
 }
 

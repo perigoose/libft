@@ -38,6 +38,7 @@ void	ft_putstr_fd(const char *s, int fd);
 
 // ft_printf
 int		ft_printf(const char *format, ...);
+int		ft_dprintf(int fd, const char *format, ...);
 
 // get_next_line
 char	*get_next_line(int fd);

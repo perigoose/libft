@@ -30,9 +30,9 @@ int	print_string(const t_flags *flags, va_list *ap)
 	pad_len = flags->width - print_len;
 	count = 0;
 	if (!flags->minus && pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
-	count += write(1, s, print_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
+	count += write(flags->fd, s, print_len);
 	if (flags->minus && pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	return (count);
 }

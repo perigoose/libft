@@ -38,11 +38,11 @@ static int	left(const t_flags *flags, char *s_n, int n_len, char sign)
 		pre_len = flags->precision - n_len;
 	pad_len = flags->width - n_len - pre_len - !!sign;
 	if (sign)
-		count += write(1, &sign, 1);
-	count += print_repeated_char('0', pre_len);
-	count += write(1, s_n, n_len);
+		count += write(flags->fd, &sign, 1);
+	count += print_repeated_char(flags->fd, '0', pre_len);
+	count += write(flags->fd, s_n, n_len);
 	if (pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	return (count);
 }
 
@@ -58,11 +58,11 @@ static int	right_pre(const t_flags *flags, char *s_n, int n_len, char sign)
 		pre_len = flags->precision - n_len;
 	pad_len = flags->width - n_len - pre_len - !!sign;
 	if (pad_len > 0)
-		count += print_repeated_char(' ', pad_len);
+		count += print_repeated_char(flags->fd, ' ', pad_len);
 	if (sign)
-		count += write(1, &sign, 1);
-	count += print_repeated_char('0', pre_len);
-	count += write(1, s_n, n_len);
+		count += write(flags->fd, &sign, 1);
+	count += print_repeated_char(flags->fd, '0', pre_len);
+	count += write(flags->fd, s_n, n_len);
 	return (count);
 }
 
@@ -76,18 +76,18 @@ static int	right_nopre(const t_flags *flags, char *s_n, int n_len, char sign)
 	if (flags->zero)
 	{
 		if (sign)
-			count += write(1, &sign, 1);
+			count += write(flags->fd, &sign, 1);
 		if (pad_len > 0)
-			count += print_repeated_char('0', pad_len);
+			count += print_repeated_char(flags->fd, '0', pad_len);
 	}
 	else
 	{
 		if (pad_len > 0)
-			count += print_repeated_char(' ', pad_len);
+			count += print_repeated_char(flags->fd, ' ', pad_len);
 		if (sign)
-			count += write(1, &sign, 1);
+			count += write(flags->fd, &sign, 1);
 	}
-	count += write(1, s_n, n_len);
+	count += write(flags->fd, s_n, n_len);
 	return (count);
 }
 

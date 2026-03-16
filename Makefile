@@ -44,7 +44,7 @@ CONVERSION_FILES :=	ft_atoi.c \
 					ft_atoll.c \
 					ft_itoa.c
 
-FT_PRINTF_FILES :=	ft_printf.c \
+FT_PRINTF_FILES :=	main.c \
 					parse_flags.c \
 					print_char.c \
 					print_hex.c \
@@ -63,14 +63,14 @@ IO_FILES :=	ft_putchar_fd.c \
 			ft_putstr_fd.c
 
 LINKED_LIST_FILES :=	ft_lstadd_back.c \
-					ft_lstadd_front.c \
-					ft_lstclear.c \
-					ft_lstdelone.c \
-					ft_lstiter.c \
-					ft_lstlast.c \
-					ft_lstmap.c \
-					ft_lstnew.c \
-					ft_lstsize.c
+						ft_lstadd_front.c \
+						ft_lstclear.c \
+						ft_lstdelone.c \
+						ft_lstiter.c \
+						ft_lstlast.c \
+						ft_lstmap.c \
+						ft_lstnew.c \
+						ft_lstsize.c
 
 MEMORY_FILES :=	ft_bzero.c \
 				ft_calloc.c \
