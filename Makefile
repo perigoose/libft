@@ -41,6 +41,7 @@ ASCII_FILES :=	ft_isalnum.c \
 				ft_toupper.c
 
 CONVERSION_FILES :=	ft_atoi.c \
+					ft_atoll.c \
 					ft_itoa.c
 
 FT_PRINTF_FILES :=	ft_printf.c \
