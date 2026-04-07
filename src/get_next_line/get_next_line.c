@@ -30,22 +30,22 @@ static char	*ft_strjoin_free(char *s1, const char *s2)
 static char	*accumulate_data(int fd, char *data)
 {
 	char		buf[GNL_BUF_SIZE + 1];
-	ssize_t		bytes_read;
+	ssize_t		bytes;
 	char		*tmp;
 
-	bytes_read = read(fd, buf, GNL_BUF_SIZE);
-	while (bytes_read > 0)
+	bytes = read(fd, buf, GNL_BUF_SIZE);
+	while (bytes > 0)
 	{
-		buf[bytes_read] = '\0';
+		buf[bytes] = '\0';
 		tmp = ft_strjoin_free(data, buf);
 		if (!tmp)
 			return (free(data), NULL);
 		data = tmp;
 		if (ft_strchr(buf, '\n'))
 			return (data);
-		bytes_read = read(fd, buf, GNL_BUF_SIZE);
+		bytes = read(fd, buf, GNL_BUF_SIZE);
 	}
-	if (bytes_read < 0)
+	if (bytes < 0)
 		return (free(data), NULL);
 	return (data);
 }
