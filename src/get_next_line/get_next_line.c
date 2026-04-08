@@ -1,8 +1,10 @@
 #include "libft.h"
 
-// Notes:
-// BUFFER_SIZE must be smaller than 8 MB (stack size limit). Fix: use heap
-// Can't read files containing '\0' characters. Fix: manip bytes, not strings
+// NOTES:
+// 	- BUFFER_SIZE must be smaller than 8 MB (stack size limit).
+// 	  Fix -> use the heap
+// 	- Can't read files containing '\0' characters.
+// 	  Fix -> manipulate bytes, not strings
 
 static char	*ft_strjoin_free(char *s1, const char *s2)
 {
