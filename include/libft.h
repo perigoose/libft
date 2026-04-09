@@ -6,9 +6,7 @@
 # include <unistd.h>
 
 // Buffer size for get_next_line
-# ifndef GNL_BUF_SIZE
-#  define GNL_BUF_SIZE 4096
-# endif
+# define GNL_BUF_SIZE 4096
 
 // Linked List Type
 typedef struct s_list
