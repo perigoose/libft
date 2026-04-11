@@ -1,19 +1,42 @@
 #ifndef LIBFT_H
 # define LIBFT_H
 
+/* ***************** */
+/*     LIBRARIES     */
+/* ***************** */
+
 # include <stdint.h>
 # include <stdlib.h>
 # include <unistd.h>
 
-// Buffer size for get_next_line
+/* ************** */
+/*     MACROS     */
+/* ************** */
+
 # define GNL_BUF_SIZE 4096
 
-// Linked List Type
+/* ****************** */
+/*     STRUCTURES     */
+/* ****************** */
+
 typedef struct s_list
 {
 	void			*content;
 	struct s_list	*next;
 }	t_list;
+
+typedef enum e_free_mode
+{
+	S1,
+	S2,
+	BOTH,
+}	t_free_mode;
+
+// Free
+
+/* ***************************** */
+/*     FUNCTION DECLARATIONS     */
+/* ***************************** */
 
 // ascii
 int		ft_isalnum(int c);
@@ -67,6 +90,7 @@ char	*ft_strchr(const char *s, int c);
 char	*ft_strdup(const char *s);
 void	ft_striteri(char *s, void (*f)(unsigned int, char*));
 char	*ft_strjoin(const char *s1, const char *s2);
+char	*ft_strjoinfree(char *s1, char *s2, t_free_mode mode);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
 size_t	ft_strlcpy(char *dst, const char *src, size_t size);
 size_t	ft_strlen(const char *s);
