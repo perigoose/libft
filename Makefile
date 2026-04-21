@@ -82,6 +82,7 @@ MEMORY_FILES :=	ft_bzero.c \
 
 STRING_FILES :=	ft_split.c \
 				ft_strchr.c \
+				ft_strcmp.c \
 				ft_strdup.c \
 				ft_striteri.c \
 				ft_strjoin.c \
