@@ -1,9 +1,6 @@
 #include "libft.h"
 
-/*
-Returns the last node of the list.
-*/
-
+// Returns the last node of the list.
 t_list	*ft_lstlast(t_list *lst)
 {
 	if (!lst)
