@@ -32,36 +32,36 @@ static char	*get_next_word(char const **s, char c)
 	return (word);
 }
 
-static void	free_split(char **result, size_t size)
+static void	free_split(char **res, size_t size)
 {
 	while (size--)
-		free(result[size]);
-	free(result);
+		free(res[size]);
+	free(res);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**result;
+	char	**res;
 	size_t	words;
 	size_t	i;
 
 	if (!s)
 		return (NULL);
 	words = count_words(s, c);
-	result = malloc(sizeof(char *) * (words + 1));
-	if (!result)
+	res = malloc(sizeof(char *) * (words + 1));
+	if (!res)
 		return (NULL);
 	i = 0;
 	while (i < words)
 	{
-		result[i] = get_next_word(&s, c);
-		if (!result[i])
+		res[i] = get_next_word(&s, c);
+		if (!res[i])
 		{
-			free_split(result, i);
+			free_split(res, i);
 			return (NULL);
 		}
 		i++;
 	}
-	result[words] = NULL;
-	return (result);
+	res[words] = NULL;
+	return (res);
 }

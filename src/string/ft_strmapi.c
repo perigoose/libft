@@ -2,17 +2,17 @@
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	char	*result;
+	char	*res;
 	size_t	len;
 
 	if (!s || !f)
 		return (NULL);
 	len = ft_strlen(s);
-	result = malloc(len + 1);
-	if (!result)
+	res = malloc(len + 1);
+	if (!res)
 		return (NULL);
-	result[len] = '\0';
+	res[len] = '\0';
 	while (len--)
-		result[len] = f(len, s[len]);
-	return (result);
+		res[len] = f(len, s[len]);
+	return (res);
 }
