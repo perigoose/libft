@@ -27,9 +27,9 @@ typedef struct s_list
 
 typedef enum e_free_mode
 {
-	S1,
-	S2,
-	BOTH,
+	S1 = 1,
+	S2 = 2,
+	BOTH = 3
 }	t_free_mode;
 
 // Free
