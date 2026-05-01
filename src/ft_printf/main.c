@@ -26,33 +26,33 @@
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
-	int		count;
+	int		cnt;
 
 	va_start(ap, format);
-	count = ft_vdprintf(1, format, &ap);
+	cnt = ft_vdprintf(1, format, &ap);
 	va_end(ap);
-	return (count);
+	return (cnt);
 }
 
 int	ft_dprintf(int fd, const char *format, ...)
 {
 	va_list	ap;
-	int		count;
+	int		cnt;
 
 	va_start(ap, format);
-	count = ft_vdprintf(fd, format, &ap);
+	cnt = ft_vdprintf(fd, format, &ap);
 	va_end(ap);
-	return (count);
+	return (cnt);
 }
 
 int	ft_vdprintf(int fd, const char *format, va_list *ap)
 {
 	int		tmp;
-	int		count;
+	int		cnt;
 
 	if (!format)
 		return (-1);
-	count = 0;
+	cnt = 0;
 	while (*format)
 	{
 		if (*format == '%')
@@ -61,7 +61,7 @@ int	ft_vdprintf(int fd, const char *format, va_list *ap)
 			tmp = write(fd, format++, 1);
 		if (tmp == -1)
 			return (-1);
-		count += tmp;
+		cnt += tmp;
 	}
-	return (count);
+	return (cnt);
 }

@@ -1,20 +1,20 @@
 #include "libft.h"
 
-static size_t	count_words(char const *s, char c)
+static size_t	cnt_words(char const *s, char c)
 {
-	size_t	count;
+	size_t	cnt;
 
-	count = 0;
+	cnt = 0;
 	while (*s)
 	{
 		while (*s == c)
 			s++;
 		if (*s)
-			count++;
+			cnt++;
 		while (*s && *s != c)
 			s++;
 	}
-	return (count);
+	return (cnt);
 }
 
 static char	*get_next_word(char const **s, char c)
@@ -47,7 +47,7 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 		return (NULL);
-	words = count_words(s, c);
+	words = cnt_words(s, c);
 	res = malloc(sizeof(char *) * (words + 1));
 	if (!res)
 		return (NULL);

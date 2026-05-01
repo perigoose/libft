@@ -2,24 +2,24 @@
 
 int	print_repeated_char(int fd, char c, int len)
 {
-	int	count;
+	int	cnt;
 
-	count = 0;
+	cnt = 0;
 	while (len--)
-		count += write(fd, &c, 1);
-	return (count);
+		cnt += write(fd, &c, 1);
+	return (cnt);
 }
 
 int	print_hex_pfx(int fd, int uppercase)
 {
-	int	count;
+	int	cnt;
 
-	count = 0;
+	cnt = 0;
 	if (uppercase)
-		count += write(fd, "0X", 2);
+		cnt += write(fd, "0X", 2);
 	else
-		count += write(fd, "0x", 2);
-	return (count);
+		cnt += write(fd, "0x", 2);
+	return (cnt);
 }
 
 static int	get_n_len_in_base(unsigned long n, int base)

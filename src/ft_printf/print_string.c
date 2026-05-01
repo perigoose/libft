@@ -18,7 +18,7 @@ int	print_string(const t_flags *flags, va_list *ap)
 	int		print_len;
 	int		pad_len;
 	int		is_null;
-	int		count;
+	int		cnt;
 
 	s = va_arg(*ap, char *);
 	s = handle_null_string(s, &is_null);
@@ -28,11 +28,11 @@ int	print_string(const t_flags *flags, va_list *ap)
 	if (is_null && flags->dot && flags->precision < 6)
 		print_len = 0;
 	pad_len = flags->width - print_len;
-	count = 0;
+	cnt = 0;
 	if (!flags->minus && pad_len > 0)
-		count += print_repeated_char(flags->fd, ' ', pad_len);
-	count += write(flags->fd, s, print_len);
+		cnt += print_repeated_char(flags->fd, ' ', pad_len);
+	cnt += write(flags->fd, s, print_len);
 	if (flags->minus && pad_len > 0)
-		count += print_repeated_char(flags->fd, ' ', pad_len);
-	return (count);
+		cnt += print_repeated_char(flags->fd, ' ', pad_len);
+	return (cnt);
 }
