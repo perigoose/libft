@@ -4,14 +4,6 @@ CC := cc
 CFLAGS := -Wall -Wextra -Werror
 INCLUDES := -Iinclude -Isrc
 
-ifdef OPTIMIZED
-	CFLAGS += -O3
-endif
-
-ifdef DEBUG_OPTIMIZED
-	CFLAGS += -O2 -g
-endif
-
 ifdef DEBUG
 	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
 endif
@@ -23,7 +15,8 @@ endif
 AR := ar
 ARFLAGS := rcs
 
-DIRS :=	ascii \
+DIRS :=	array \
+		ascii \
 		conversion \
 		ft_printf \
 		get_next_line \
@@ -31,6 +24,10 @@ DIRS :=	ascii \
 		linked_list \
 		memory \
 		string
+
+ARRAY_FILES :=	ft_arrfree.c \
+				ft_arrjoin.c \
+				ft_arrlen.c
 
 ASCII_FILES :=	ft_isalnum.c \
 				ft_isalpha.c \
@@ -80,7 +77,8 @@ MEMORY_FILES :=	ft_bzero.c \
 				ft_memmove.c \
 				ft_memset.c
 
-STRING_FILES :=	ft_split.c \
+STRING_FILES :=	ft_chrtostr.c \
+				ft_split.c \
 				ft_strchr.c \
 				ft_strcmp.c \
 				ft_strdup.c \
@@ -97,7 +95,8 @@ STRING_FILES :=	ft_split.c \
 				ft_strtrim.c \
 				ft_substr.c
 
-SRCS :=	$(addprefix src/ascii/, $(ASCII_FILES)) \
+SRCS :=	$(addprefix src/array/, $(ARRAY_FILES)) \
+		$(addprefix src/ascii/, $(ASCII_FILES)) \
 		$(addprefix src/conversion/, $(CONVERSION_FILES)) \
 		$(addprefix src/ft_printf/, $(FT_PRINTF_FILES)) \
 		$(addprefix src/get_next_line/, $(GNL_FILES)) \
@@ -124,12 +123,6 @@ $(OBJ_DIRS):
 obj/%.o: src/%.c | $(OBJ_DIRS)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
-opti:
-	$(MAKE) OPTIMIZED=1
-
-debug_opti:
-	$(MAKE) DEBUG_OPTIMIZED=1
-
 debug:
 	$(MAKE) DEBUG=1
 
@@ -144,10 +137,6 @@ fclean: clean
 
 re: fclean all
 
-reopti: fclean opti
-
-redebug_opti: fclean debug_opti
-
 redebug: fclean debug
 
 resan: fclean san
@@ -155,4 +144,4 @@ resan: fclean san
 
 -include $(DEPS)
 
-.PHONY:	all opti debug_opti debug san clean fclean re reopti redebug_opti redebug resan
+.PHONY:	all debug san clean fclean re redebug resan

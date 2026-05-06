@@ -38,6 +38,11 @@ typedef enum e_free_mode
 /*     FUNCTION DECLARATIONS     */
 /* ***************************** */
 
+// array
+void	ft_arrfree(char **arr);
+char	**ft_arrjoin(char **arr1, char **arr2);
+int		ft_arrlen(char **arr);
+
 // ascii
 int		ft_isalnum(int c);
 int		ft_isalpha(int c);
@@ -85,6 +90,7 @@ void	*ft_memmove(void *dest, const void *src, size_t n);
 void	*ft_memset(void *s, int c, size_t n);
 
 // string
+char	*ft_chrtostr(char c);
 char	**ft_split(char const *s, char c);
 char	*ft_strchr(const char *s, int c);
 int		ft_strcmp(const char *s1, const char *s2);
