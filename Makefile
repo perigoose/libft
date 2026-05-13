@@ -8,10 +8,6 @@ ifdef DEBUG
 	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
 endif
 
-ifdef SAN
-	CFLAGS += -O0 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
-endif
-
 AR := ar
 ARFLAGS := rcs
 
@@ -126,9 +122,6 @@ obj/%.o: src/%.c | $(OBJ_DIRS)
 debug:
 	$(MAKE) DEBUG=1
 
-san:
-	$(MAKE) SAN=1
-
 clean:
 	$(RM) -r obj
 
@@ -139,9 +132,7 @@ re: fclean all
 
 redebug: fclean debug
 
-resan: fclean san
-
 
 -include $(DEPS)
 
-.PHONY:	all debug san clean fclean re redebug resan
+.PHONY:	all debug clean fclean re redebug
