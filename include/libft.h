@@ -13,7 +13,8 @@
 /*     MACROS     */
 /* ************** */
 
-# define GNL_BUF_SIZE 4096
+# define GNL_MAX_FD		1024
+# define GNL_BUF_SIZE	4096
 
 /* ****************** */
 /*     STRUCTURES     */

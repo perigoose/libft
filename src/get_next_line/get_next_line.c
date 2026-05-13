@@ -28,7 +28,6 @@ static char	*ft_strjoin_free(char *s1, const char *s2)
 	return (start_res);
 }
 
-// tmp to allow freeing data, if malloc fails in ft_strjoin_free
 static char	*accumulate_data(int fd, char *data)
 {
 	char		buf[GNL_BUF_SIZE + 1];
@@ -79,32 +78,33 @@ static char	*extract_line(char **data)
 	return (line);
 }
 
-// Using a tmp in case of malloc failures in util functions
-// Otherwise, we wouldn't be able to free data and get a leak
-// !tmp -> malloc failure or failure in upstream functions
-// !*tmp -> empty string "", which would cause an infinite loop
+static void	free_static_buffers(char **data)
+{
+	int	i;
+
+	i = 0;
+	while (i < GNL_MAX_FD)
+	{
+		free(data[i]);
+		data[i] = NULL;
+		i++;
+	}
+}
+
 char	*get_next_line(int fd)
 {
-	static char	*data[1024];
+	static char	*data[GNL_MAX_FD];
 	char		*tmp;
 	char		*line;
 
-	if (fd < 0 || GNL_BUF_SIZE <= 0)
-		return (NULL);
+	if (fd < 0)
+		return (free_static_buffers(data), NULL);
 	tmp = accumulate_data(fd, data[fd]);
 	if (!tmp || !*tmp)
-	{
-		free(data[fd]);
-		data[fd] = NULL;
-		return (NULL);
-	}
+		return (free(data[fd]), data[fd] = NULL, NULL);
 	data[fd] = tmp;
 	line = extract_line(&data[fd]);
 	if (!line)
-	{
-		free(data[fd]);
-		data[fd] = NULL;
-		return (NULL);
-	}
+		return (free(data[fd]), data[fd] = NULL, NULL);
 	return (line);
 }
