@@ -2,16 +2,9 @@
 
 static void	init_flags(t_flags *flags, int fd)
 {
+	ft_bzero(flags, sizeof(t_flags));
 	flags->fd = fd;
-	flags->minus = 0;
-	flags->zero = 0;
-	flags->plus = 0;
-	flags->space = 0;
-	flags->hash = 0;
-	flags->width = 0;
-	flags->dot = 0;
 	flags->precision = -1;
-	flags->spec = '\0';
 }
 
 static void	parse_symbols(t_flags *flags, const char **format)
