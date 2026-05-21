@@ -5,7 +5,7 @@ CFLAGS := -Wall -Wextra -Werror
 INCLUDES := -Iinclude -Isrc
 
 ifdef DEBUG
-	CFLAGS += -O0 -g3 -fno-omit-frame-pointer
+	CFLAGS += -g
 endif
 
 AR := ar
