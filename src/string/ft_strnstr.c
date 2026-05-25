@@ -1,24 +1,24 @@
 #include "libft.h"
 
-char	*ft_strnstr(const char *big, const char *little, size_t len)
+char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
-	size_t	little_len;
+	size_t	needle_len;
 	size_t	i;
 	size_t	j;
 
-	if (!*little)
-		return ((char *)big);
-	little_len = ft_strlen(little);
-	if (little_len > len)
+	if (!*needle)
+		return ((char *)haystack);
+	needle_len = ft_strlen(needle);
+	if (needle_len > len)
 		return (NULL);
 	i = 0;
-	while (big[i] && i <= len - little_len)
+	while (haystack[i] && i <= len - needle_len)
 	{
 		j = 0;
-		while (little[j] && big[i + j] == little[j])
+		while (needle[j] && haystack[i + j] == needle[j])
 			j++;
-		if (little[j] == '\0')
-			return ((char *)&big[i]);
+		if (needle[j] == '\0')
+			return ((char *)&haystack[i]);
 		i++;
 	}
 	return (NULL);

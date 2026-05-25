@@ -1,6 +1,6 @@
 #include "libft.h"
 
-static size_t	cnt_words(char const *s, char c)
+static size_t	cnt_words(const char *s, char c)
 {
 	size_t	cnt;
 
@@ -17,7 +17,7 @@ static size_t	cnt_words(char const *s, char c)
 	return (cnt);
 }
 
-static char	*get_next_word(char const **s, char c)
+static char	*get_next_word(const char **s, char c)
 {
 	char	*word;
 	size_t	len;
@@ -39,7 +39,7 @@ static void	free_split(char **res, size_t size)
 	free(res);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split(const char *s, char c)
 {
 	char	**res;
 	size_t	words;
