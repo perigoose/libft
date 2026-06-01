@@ -12,27 +12,27 @@ static char	*handle_null_string(char *s, int *is_null)
 }
 
 // flags: -.wp
-int	print_string(const t_flags *flags, va_list *ap)
+ssize_t	print_string(const t_flags *flg, va_list *ap)
 {
 	char	*s;
 	int		print_len;
 	int		pad_len;
 	int		is_null;
-	int		cnt;
+	ssize_t	cnt;
 
 	s = va_arg(*ap, char *);
 	s = handle_null_string(s, &is_null);
-	print_len = ft_strlen(s);
-	if (flags->dot && flags->precision < print_len)
-		print_len = flags->precision;
-	if (is_null && flags->dot && flags->precision < 6)
+	print_len = (int)ft_strlen(s);
+	if (flg->dot && flg->precision < print_len)
+		print_len = flg->precision;
+	if (is_null && flg->dot && flg->precision < 6)
 		print_len = 0;
-	pad_len = flags->width - print_len;
+	pad_len = flg->width - print_len;
 	cnt = 0;
-	if (!flags->minus && pad_len > 0)
-		cnt += print_repeated_char(flags->fd, ' ', pad_len);
-	cnt += write(flags->fd, s, print_len);
-	if (flags->minus && pad_len > 0)
-		cnt += print_repeated_char(flags->fd, ' ', pad_len);
+	if (!flg->minus && pad_len > 0)
+		cnt += print_repeated_char(flg->fd, ' ', pad_len);
+	cnt += write(flg->fd, s, print_len);
+	if (flg->minus && pad_len > 0)
+		cnt += print_repeated_char(flg->fd, ' ', pad_len);
 	return (cnt);
 }

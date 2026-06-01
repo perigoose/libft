@@ -1,8 +1,8 @@
 #include "ft_printf_internal.h"
 
-int	print_repeated_char(int fd, char c, int len)
+ssize_t	print_repeated_char(int fd, char c, int len)
 {
-	int	cnt;
+	ssize_t	cnt;
 
 	cnt = 0;
 	while (len--)
@@ -10,9 +10,9 @@ int	print_repeated_char(int fd, char c, int len)
 	return (cnt);
 }
 
-int	print_hex_pfx(int fd, int uppercase)
+ssize_t	print_hex_pfx(int fd, int uppercase)
 {
-	int	cnt;
+	ssize_t	cnt;
 
 	cnt = 0;
 	if (uppercase)

@@ -37,7 +37,7 @@ CONVERSION_FILES :=	ft_atoi.c \
 					ft_atoll.c \
 					ft_itoa.c
 
-FT_PRINTF_FILES :=	main.c \
+FT_PRINTF_FILES :=	ft_printf.c \
 					parse_flags.c \
 					print_char.c \
 					print_hex.c \

@@ -14,6 +14,6 @@ long long	ft_atoll(char *s)
 	}
 	nb = 0;
 	while (*s >= '0' && *s <= '9')
-		nb = nb * 10 + (*s++ - '0');
+		nb = (nb * 10) + *s++ - '0';
 	return (sign * nb);
 }

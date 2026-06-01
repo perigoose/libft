@@ -1,67 +1,67 @@
 #include "ft_printf_internal.h"
 
-static void	init_flags(t_flags *flags, int fd)
+static void	init_flags(t_flags *flg, int fd)
 {
-	ft_bzero(flags, sizeof(t_flags));
-	flags->fd = fd;
-	flags->precision = -1;
+	ft_bzero(flg, sizeof(t_flags));
+	flg->fd = fd;
+	flg->precision = -1;
 }
 
-static void	parse_symbols(t_flags *flags, const char **format)
+static void	parse_symbols(t_flags *flg, const char **format)
 {
 	while (**format && ft_strchr("#+ -0", **format))
 	{
 		if (**format == '-')
-			flags->minus = 1;
+			flg->minus = 1;
 		else if (**format == '0')
-			flags->zero = 1;
+			flg->zero = 1;
 		else if (**format == '+')
-			flags->plus = 1;
+			flg->plus = 1;
 		else if (**format == ' ')
-			flags->space = 1;
+			flg->space = 1;
 		else if (**format == '#')
-			flags->hash = 1;
+			flg->hash = 1;
 		(*format)++;
 	}
-	if (flags->minus)
-		flags->zero = 0;
-	if (flags->plus)
-		flags->space = 0;
-	if (flags->dot)
-		flags->zero = 0;
+	if (flg->minus)
+		flg->zero = 0;
+	if (flg->plus)
+		flg->space = 0;
+	if (flg->dot)
+		flg->zero = 0;
 }
 
-static void	parse_width(t_flags *flags, const char **format)
+static void	parse_width(t_flags *flg, const char **format)
 {
 	while (ft_isdigit(**format))
 	{
-		flags->width = flags->width * 10 + **format - '0';
+		flg->width = (flg->width * 10) + **format - '0';
 		(*format)++;
 	}
 }
 
-static void	parse_precision(t_flags *flags, const char **format)
+static void	parse_precision(t_flags *flg, const char **format)
 {
 	if (**format == '.')
 	{
-		flags->dot = 1;
+		flg->dot = 1;
 		(*format)++;
-		flags->precision = 0;
+		flg->precision = 0;
 		while (ft_isdigit(**format))
 		{
-			flags->precision = flags->precision * 10 + **format - '0';
+			flg->precision = (flg->precision * 10) + **format - '0';
 			(*format)++;
 		}
 	}
 }
 
-void	parse_flags(t_flags *flags, const char **format, int fd)
+void	parse_flags(t_flags *flg, const char **format, int fd)
 {
-	init_flags(flags, fd);
+	init_flags(flg, fd);
 	(*format)++;
-	parse_symbols(flags, format);
-	parse_width(flags, format);
-	parse_precision(flags, format);
-	flags->spec = **format;
+	parse_symbols(flg, format);
+	parse_width(flg, format);
+	parse_precision(flg, format);
+	flg->spec = **format;
 	(*format)++;
 }
