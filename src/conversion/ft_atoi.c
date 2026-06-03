@@ -16,6 +16,6 @@ int	ft_atoi(const char *nptr)
 	}
 	nb = 0;
 	while (*nptr >= '0' && *nptr <= '9')
-		nb = (nb * 10) + *nptr++ - '0';
+		nb = nb * 10 + *nptr++ - '0';
 	return ((int)(sign * nb));
 }

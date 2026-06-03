@@ -35,7 +35,7 @@ static void	parse_width(t_flags *flg, const char **format)
 {
 	while (ft_isdigit(**format))
 	{
-		flg->width = (flg->width * 10) + **format - '0';
+		flg->width = flg->width * 10 + **format - '0';
 		(*format)++;
 	}
 }
@@ -49,7 +49,7 @@ static void	parse_precision(t_flags *flg, const char **format)
 		flg->precision = 0;
 		while (ft_isdigit(**format))
 		{
-			flg->precision = (flg->precision * 10) + **format - '0';
+			flg->precision = flg->precision * 10 + **format - '0';
 			(*format)++;
 		}
 	}

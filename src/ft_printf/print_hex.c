@@ -20,7 +20,7 @@ static ssize_t	left(const t_flags *flg, char *n, int n_len, int has_pfx)
 	pre_len = 0;
 	if (flg->precision > n_len)
 		pre_len = flg->precision - n_len;
-	pad_len = flg->width - n_len - pre_len - (2 * has_pfx);
+	pad_len = flg->width - n_len - pre_len - 2 * has_pfx;
 	cnt = 0;
 	if (has_pfx)
 		cnt += print_hex_pfx(flg->fd, flg->spec == 'X');
@@ -40,7 +40,7 @@ static ssize_t	right_pre(const t_flags *flg, char *n, int n_len, int has_pfx)
 	pre_len = 0;
 	if (flg->precision > n_len)
 		pre_len = flg->precision - n_len;
-	pad_len = flg->width - n_len - pre_len - (2 * has_pfx);
+	pad_len = flg->width - n_len - pre_len - 2 * has_pfx;
 	cnt = 0;
 	if (pad_len > 0)
 		cnt += print_repeated_char(flg->fd, ' ', pad_len);
@@ -56,7 +56,7 @@ static ssize_t	right_nopre(const t_flags *flg, char *n, int n_len, int has_pfx)
 	int		pad_len;
 	ssize_t	cnt;
 
-	pad_len = flg->width - n_len - (2 * has_pfx);
+	pad_len = flg->width - n_len - 2 * has_pfx;
 	cnt = 0;
 	if (flg->zero)
 	{
