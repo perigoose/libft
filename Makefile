@@ -21,7 +21,8 @@ DIRS :=	array \
 		memory \
 		string
 
-ARRAY_FILES :=	ft_arrfree.c \
+ARRAY_FILES :=	ft_arrdup.c \
+				ft_arrfree.c \
 				ft_arrjoin.c \
 				ft_arrlen.c
 

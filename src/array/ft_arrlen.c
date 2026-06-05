@@ -1,8 +1,8 @@
 #include "libft.h"
 
-int	ft_arrlen(char **arr)
+size_t	ft_arrlen(char **arr)
 {
-	int	len;
+	size_t	len;
 
 	len = 0;
 	while (arr && arr[len])

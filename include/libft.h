@@ -40,9 +40,10 @@ typedef enum e_free_mode
 /* ***************************** */
 
 // array
+char	**ft_arrdup(char **arr);
 void	ft_arrfree(char **arr);
 char	**ft_arrjoin(char **arr1, char **arr2);
-int		ft_arrlen(char **arr);
+size_t	ft_arrlen(char **arr);
 
 // ascii
 int		ft_isalnum(int c);
