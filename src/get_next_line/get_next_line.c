@@ -1,12 +1,11 @@
 #include "libft.h"
 
-// NOTES:
-// 	- BUFFER_SIZE must be smaller than 8 MB (stack size limit).
-// 	  Fix -> use the heap
-// 	- Can't read files containing '\0' characters.
-// 	  Fix -> manipulate bytes, not strings
+// BUFFER_SIZE must be smaller than 8 MB (stack size limit).
+//	Fix -> use the heap
+// Can't read files containing '\0' characters.
+//	Fix -> manipulate bytes, not strings
 
-static char	*ft_strjoin_free(char *s1, const char *s2)
+static char	*gnl_strjoinfree(char *s1, const char *s2)
 {
 	char	*res;
 	char	*start_res;
@@ -38,7 +37,7 @@ static char	*accumulate_data(int fd, char *data)
 	while (bytes > 0)
 	{
 		buf[bytes] = '\0';
-		tmp = ft_strjoin_free(data, buf);
+		tmp = gnl_strjoinfree(data, buf);
 		if (!tmp)
 			return (free(data), NULL);
 		data = tmp;
