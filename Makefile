@@ -29,6 +29,7 @@ ARRAY_FILES :=	ft_arrdup.c \
 ASCII_FILES :=	ft_isalnum.c \
 				ft_isalpha.c \
 				ft_isascii.c \
+				ft_isinset.c \
 				ft_isdigit.c \
 				ft_isprint.c \
 				ft_tolower.c \
