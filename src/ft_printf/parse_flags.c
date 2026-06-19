@@ -9,7 +9,7 @@ static void	init_flags(t_flags *flg, int fd)
 
 static void	parse_symbols(t_flags *flg, const char **format)
 {
-	while (**format && ft_strchr("#+ -0", **format))
+	while (ft_isinset(**format, "#+ -0"))
 	{
 		if (**format == '-')
 			flg->minus = 1;

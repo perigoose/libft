@@ -41,7 +41,7 @@ static char	*accumulate_data(int fd, char *data)
 		if (!tmp)
 			return (free(data), NULL);
 		data = tmp;
-		if (ft_strchr(buf, '\n'))
+		if (ft_isinset('\n', buf))
 			return (data);
 		bytes = read(fd, buf, GNL_BUF_SIZE);
 	}
