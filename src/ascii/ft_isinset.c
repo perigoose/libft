@@ -2,7 +2,7 @@
 
 int	ft_isinset(int c, const char *set)
 {
-	if (c == '\0')
+	if (!c || !set)
 		return (0);
 	while (*set)
 		if ((unsigned char)c == (unsigned char)*set++)
