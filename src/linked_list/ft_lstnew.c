@@ -1,14 +1,13 @@
 #include "libft.h"
 
 // Allocates memory and returns a new node.
-t_list	*ft_lstnew(void *content)
-{
-	t_list	*node;
+list_t* ft_lstnew(void* content) {
+    list_t* node;
 
-	node = malloc(sizeof(t_list));
-	if (!node)
-		return (NULL);
-	node->content = content;
-	node->next = NULL;
-	return (node);
+    node = malloc(sizeof(list_t));
+    if (!node)
+        return NULL;
+    node->content = content;
+    node->next = NULL;
+    return node;
 }
