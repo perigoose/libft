@@ -4,7 +4,7 @@ SRC_DIR := src
 OBJ_DIR := obj
 
 CPPFLAGS := -Iinclude -I$(SRC_DIR) -MMD -MP
-CFLAGS := -Wall -Wextra -Werror
+CFLAGS := -Wall -Wextra -Werror -std=c99
 ARFLAGS := rcs
 
 ifeq ($(DEBUG),1)
