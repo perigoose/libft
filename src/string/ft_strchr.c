@@ -7,7 +7,7 @@ char* ft_strchr(const char* s, int c) {
         }
         s++;
     }
-    if (*s == c) {
+    if ((unsigned char)c == '\0') {
         return (char*)s;
     }
     return NULL;

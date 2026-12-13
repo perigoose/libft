@@ -10,7 +10,7 @@ char* ft_strrchr(const char* s, int c) {
         }
         s++;
     }
-    if (*s == c) {
+    if ((unsigned char)c == '\0') {
         last = ((char*)s);
     }
     return last;
