@@ -6,18 +6,21 @@ char** ft_arrjoin(char** arr1, char** arr2) {
     char** ptr;
 
     new = ft_calloc(ft_arrlen(arr1) + ft_arrlen(arr2) + 1, sizeof(char*));
-    if (!new)
+    if (!new) {
         return NULL;
+    }
     ptr = new;
     while (arr1 && *arr1) {
         *ptr = ft_strdup(*arr1++);
-        if (!*ptr++)
+        if (!*ptr++) {
             return (ft_arrfree(new), NULL);
+        }
     }
     while (arr2 && *arr2) {
         *ptr = ft_strdup(*arr2++);
-        if (!*ptr++)
+        if (!*ptr++) {
             return (ft_arrfree(new), NULL);
+        }
     }
     return new;
 }

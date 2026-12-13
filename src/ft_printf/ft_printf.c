@@ -27,16 +27,19 @@ int ft_vdprintf(int fd, const char* format, va_list* ap) {
     ssize_t tmp;
     ssize_t cnt;
 
-    if (!format)
+    if (!format) {
         return -1;
+    }
     cnt = 0;
     while (*format) {
-        if (*format == '%')
+        if (*format == '%') {
             tmp = process_format(fd, &format, ap);
-        else
+        } else {
             tmp = write(fd, format++, 1);
-        if (tmp == -1)
+        }
+        if (tmp == -1) {
             return -1;
+        }
         cnt += tmp;
     }
     return (int)cnt;

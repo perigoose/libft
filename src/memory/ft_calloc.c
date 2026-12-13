@@ -3,13 +3,16 @@
 void* ft_calloc(size_t nmemb, size_t size) {
     void* ptr;
 
-    if (!nmemb || !size)
+    if (!nmemb || !size) {
         return malloc(0);
-    if (nmemb > (SIZE_MAX / size))
+    }
+    if (nmemb > (SIZE_MAX / size)) {
         return NULL;
+    }
     ptr = malloc(nmemb * size);
-    if (!ptr)
+    if (!ptr) {
         return NULL;
+    }
     ft_bzero(ptr, nmemb * size);
     return ptr;
 }

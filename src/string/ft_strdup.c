@@ -6,8 +6,9 @@ char* ft_strdup(const char* s) {
 
     len = ft_strlen(s);
     dup = malloc(len + 1);
-    if (!dup)
+    if (!dup) {
         return NULL;
+    }
     ft_memcpy(dup, s, len + 1);
     return dup;
 }

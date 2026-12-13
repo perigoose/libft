@@ -8,24 +8,28 @@ static void init_flags(flags_t* flg, int fd) {
 
 static void parse_symbols(flags_t* flg, const char** format) {
     while (ft_isinset(**format, "#+ -0")) {
-        if (**format == '-')
+        if (**format == '-') {
             flg->minus = 1;
-        else if (**format == '0')
+        } else if (**format == '0') {
             flg->zero = 1;
-        else if (**format == '+')
+        } else if (**format == '+') {
             flg->plus = 1;
-        else if (**format == ' ')
+        } else if (**format == ' ') {
             flg->space = 1;
-        else if (**format == '#')
+        } else if (**format == '#') {
             flg->hash = 1;
+        }
         (*format)++;
     }
-    if (flg->minus)
+    if (flg->minus) {
         flg->zero = 0;
-    if (flg->plus)
+    }
+    if (flg->plus) {
         flg->space = 0;
-    if (flg->dot)
+    }
+    if (flg->dot) {
         flg->zero = 0;
+    }
 }
 
 static void parse_width(flags_t* flg, const char** format) {

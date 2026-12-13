@@ -4,8 +4,9 @@ static int get_nb_len(int n) {
     int len;
 
     len = 0;
-    if (n <= 0)
+    if (n <= 0) {
         len = 1;
+    }
     while (n != 0) {
         n /= 10;
         len++;
@@ -20,12 +21,14 @@ char* ft_itoa(int n) {
 
     len = get_nb_len(n);
     res = malloc(len + 1);
-    if (!res)
+    if (!res) {
         return NULL;
+    }
     res[len--] = '\0';
     nb = n;
-    if (nb == 0)
+    if (nb == 0) {
         res[0] = '0';
+    }
     if (nb < 0) {
         res[0] = '-';
         nb = -nb;

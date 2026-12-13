@@ -3,10 +3,12 @@
 void ft_arrfree(char** arr) {
     char** tmp;
 
-    if (!arr)
+    if (!arr) {
         return;
+    }
     tmp = arr;
-    while (*arr)
+    while (*arr) {
         free(*arr++);
+    }
     free(tmp);
 }
