@@ -104,8 +104,12 @@ char* get_next_line(int fd) {
     char* tmp;
     char* line;
 
+    // A negative fd frees every buffer (call it before exiting)
     if (fd < 0) {
         free_static_buffers(data);
+        return NULL;
+    }
+    if (fd >= GNL_MAX_FD) {
         return NULL;
     }
     tmp = accumulate_data(fd, data[fd]);
