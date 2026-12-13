@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <unistd.h>
+
 #include "libft.h"
 
 // GNL_BUF_SIZE must be smaller than 8 MB (stack size limit).

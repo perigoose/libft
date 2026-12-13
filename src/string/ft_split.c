@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "libft.h"
 
 static size_t cnt_words(const char* s, char c) {

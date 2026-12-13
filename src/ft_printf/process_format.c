@@ -1,3 +1,5 @@
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
 
 ssize_t process_format(int fd, const char** format, va_list* ap) {

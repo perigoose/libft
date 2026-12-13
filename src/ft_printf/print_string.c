@@ -1,4 +1,7 @@
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
+#include "libft.h"
 
 static char* handle_null_string(char* s, int* is_null) {
     if (!s) {

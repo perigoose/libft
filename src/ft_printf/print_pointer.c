@@ -1,4 +1,8 @@
+#include <stdlib.h>
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
+#include "libft.h"
 
 static ssize_t print_with_padding(const flags_t* flg, char* s_ptr, int is_nil) {
     int ptr_len;

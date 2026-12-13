@@ -1,9 +1,8 @@
 #ifndef FT_PRINTF_INTERNAL_H
 #define FT_PRINTF_INTERNAL_H
 
-#include <stdarg.h>
-
-#include "libft.h"
+#include <stdarg.h>     // IWYU pragma: export
+#include <sys/types.h>  // IWYU pragma: export
 
 typedef struct flags {
     int fd;

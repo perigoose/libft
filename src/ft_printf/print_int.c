@@ -1,4 +1,8 @@
+#include <stdlib.h>
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
+#include "libft.h"
 
 static char* convert_int_to_string(int n, const flags_t* flg, char* sign) {
     char* s_n;

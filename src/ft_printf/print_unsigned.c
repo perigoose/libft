@@ -1,4 +1,8 @@
+#include <stdlib.h>
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
+#include "libft.h"
 
 static char* convert_unsigned_to_string(unsigned int n, const flags_t* flg) {
     char* s_n;

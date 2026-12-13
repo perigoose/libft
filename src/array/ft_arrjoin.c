@@ -13,13 +13,15 @@ char** ft_arrjoin(char** arr1, char** arr2) {
     while (arr1 && *arr1) {
         *ptr = ft_strdup(*arr1++);
         if (!*ptr++) {
-            return (ft_arrfree(new), NULL);
+            ft_arrfree(new);
+            return NULL;
         }
     }
     while (arr2 && *arr2) {
         *ptr = ft_strdup(*arr2++);
         if (!*ptr++) {
-            return (ft_arrfree(new), NULL);
+            ft_arrfree(new);
+            return NULL;
         }
     }
     return new;

@@ -1,4 +1,5 @@
 #include "ft_printf_internal.h"
+#include "libft.h"
 
 static void init_flags(flags_t* flg, int fd) {
     ft_bzero(flg, sizeof(flags_t));

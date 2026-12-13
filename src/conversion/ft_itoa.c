@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "libft.h"
 
 static int get_nb_len(int n) {

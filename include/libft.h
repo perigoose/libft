@@ -1,17 +1,15 @@
 #ifndef LIBFT_H
 #define LIBFT_H
 
-/* ***************** */
-/*     LIBRARIES     */
-/* ***************** */
+/*****************/
+/*   LIBRARIES   */
+/*****************/
 
-#include <stdint.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include <stddef.h>  // IWYU pragma: export
 
-/* ************** */
-/*     MACROS     */
-/* ************** */
+/**************/
+/*   MACROS   */
+/**************/
 
 #define GNL_MAX_FD 1024
 #define GNL_BUF_SIZE 4096
@@ -31,9 +29,9 @@ typedef enum free_mode {
     BOTH = 3,
 } free_mode_t;
 
-/* ***************************** */
-/*     FUNCTION DECLARATIONS     */
-/* ***************************** */
+/*****************************/
+/*   FUNCTION DECLARATIONS   */
+/*****************************/
 
 // array
 char** ft_arrdup(char** arr);

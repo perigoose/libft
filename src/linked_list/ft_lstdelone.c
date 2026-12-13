@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "libft.h"
 
 // First, frees a node's content using the function `del`.

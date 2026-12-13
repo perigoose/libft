@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "libft.h"
 
 void ft_arrfree(char** arr) {

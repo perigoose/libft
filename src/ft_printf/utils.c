@@ -1,3 +1,6 @@
+#include <stdlib.h>
+#include <unistd.h>
+
 #include "ft_printf_internal.h"
 
 ssize_t print_repeated_char(int fd, char c, int len) {

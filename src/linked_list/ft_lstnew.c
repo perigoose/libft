@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "libft.h"
 
 // Allocates memory and returns a new node.
