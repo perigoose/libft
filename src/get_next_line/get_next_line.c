@@ -1,6 +1,6 @@
 #include "libft.h"
 
-// BUFFER_SIZE must be smaller than 8 MB (stack size limit).
+// GNL_BUF_SIZE must be smaller than 8 MB (stack size limit).
 //   Fix -> use the heap
 // Can't read files containing '\0' characters.
 //   Fix -> manipulate bytes, not strings
