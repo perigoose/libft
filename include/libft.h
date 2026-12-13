@@ -20,12 +20,12 @@
 /*     STRUCTURES     */
 /* ****************** */
 
-typedef struct s_list {
+typedef struct list {
     void* content;
-    struct s_list* next;
+    struct list* next;
 } list_t;
 
-typedef enum e_free_mode {
+typedef enum free_mode {
     S1 = 1,
     S2 = 2,
     BOTH = 3,

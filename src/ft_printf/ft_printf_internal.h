@@ -5,7 +5,7 @@
 
 #include "libft.h"
 
-typedef struct s_flags {
+typedef struct flags {
     int fd;
     int minus;
     int zero;
