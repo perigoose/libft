@@ -3,8 +3,12 @@
 
 #include "libft.h"
 
+#ifndef GNL_BUF_SIZE
 #define GNL_BUF_SIZE 4096  // must be smaller than 8 MB (stack size limit)
+#endif
+#ifndef GNL_MAX_FD
 #define GNL_MAX_FD 1024
+#endif
 
 // INFO: GNL can't read files containing '\0' characters.
 
