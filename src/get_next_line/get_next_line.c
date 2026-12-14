@@ -63,7 +63,6 @@ static char* extract_line(char** data) {
     char* line;
     char* tmp;
     size_t len;
-    size_t i;
 
     len = 0;
     while ((*data)[len] && (*data)[len] != '\n') {
@@ -76,10 +75,7 @@ static char* extract_line(char** data) {
     if (!line) {
         return NULL;
     }
-    i = -1;
-    while (++i < len) {
-        line[i] = (*data)[i];
-    }
+    ft_memcpy(line, *data, len);
     line[len] = '\0';
     tmp = ft_strdup(*data + len);
     if (!tmp) {
