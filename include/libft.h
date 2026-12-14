@@ -1,22 +1,14 @@
 #ifndef LIBFT_H
 #define LIBFT_H
 
-/*****************/
-/*   LIBRARIES   */
-/*****************/
-
 #include <stddef.h>  // IWYU pragma: export
-
-/**************/
-/*   MACROS   */
-/**************/
 
 #define GNL_MAX_FD 1024
 #define GNL_BUF_SIZE 4096
 
-/* ****************** */
-/*     STRUCTURES     */
-/* ****************** */
+/******************/
+/*   STRUCTURES   */
+/******************/
 
 typedef struct list {
     void* content;
@@ -29,9 +21,9 @@ typedef enum free_mode {
     BOTH = 3,
 } free_mode_t;
 
-/*****************************/
-/*   FUNCTION DECLARATIONS   */
-/*****************************/
+/********************/
+/*   DECLARATIONS   */
+/********************/
 
 // array
 char** ft_arrdup(char** arr);
