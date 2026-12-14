@@ -3,9 +3,6 @@
 
 #include <stddef.h>  // IWYU pragma: export
 
-#define GNL_MAX_FD 1024
-#define GNL_BUF_SIZE 4096
-
 /******************/
 /*   STRUCTURES   */
 /******************/

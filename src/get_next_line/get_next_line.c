@@ -3,10 +3,10 @@
 
 #include "libft.h"
 
-// GNL_BUF_SIZE must be smaller than 8 MB (stack size limit).
-//   Fix -> use the heap
-// Can't read files containing '\0' characters.
-//   Fix -> manipulate bytes, not strings
+#define GNL_BUF_SIZE 4096  // must be smaller than 8 MB (stack size limit)
+#define GNL_MAX_FD 1024
+
+// INFO: GNL can't read files containing '\0' characters.
 
 static char* gnl_strjoinfree(char* s1, const char* s2) {
     char* res;
