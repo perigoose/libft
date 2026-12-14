@@ -12,6 +12,8 @@
 
 // INFO: GNL can't read files containing '\0' characters.
 
+// INFO: A negative fd frees every buffer (call it before exiting)
+
 static char* gnl_strjoinfree(char* s1, const char* s2) {
     char* res;
     char* start_res;
@@ -104,10 +106,8 @@ static void free_static_buffers(char** data) {
 
 char* get_next_line(int fd) {
     static char* data[GNL_MAX_FD];
-    char* tmp;
     char* line;
 
-    // A negative fd frees every buffer (call it before exiting)
     if (fd < 0) {
         free_static_buffers(data);
         return NULL;
@@ -115,13 +115,12 @@ char* get_next_line(int fd) {
     if (fd >= GNL_MAX_FD) {
         return NULL;
     }
-    tmp = accumulate_data(fd, data[fd]);
-    if (!tmp || !*tmp) {
+    data[fd] = accumulate_data(fd, data[fd]);
+    if (!data[fd] || !*data[fd]) {
         free(data[fd]);
         data[fd] = NULL;
         return NULL;
     }
-    data[fd] = tmp;
     line = extract_line(&data[fd]);
     if (!line) {
         free(data[fd]);
